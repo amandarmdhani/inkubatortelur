@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | Telor Pemecah</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/dashboard.css" />
+
+  <!-- Socket.IO -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <h3>T E L O R<br>P E M E C A H</h3>
+    </div>
+    <nav class="menu">
+      <a href="/dashboard" class="active">📊 Dashboard</a>
+      <a href="/report">📄 Report</a>
+      <a href="/monitoring">📡 Monitoring</a>
+      <a href="/controlling">🎛 Controlling</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="content">
+
+    <header class="top-bar">
+      <span>D A S H B O A R D</span>
+    </header>
+
+    <!-- SENSOR CARDS -->
+    <section class="sensor-cards">
+
+      <div class="card small">
+        <p class="label">Temperature</p>
+        <h2 id="temp-value">-- °C</h2>
+      </div>
+
+      <div class="card small">
+        <p class="label">Gas</p>
+        <h2 id="gas-value">--</h2>
+      </div>
+
+      <div class="card small">
+        <p class="label">Humidity</p>
+        <h2 id="hum-value">-- %</h2>
+      </div>
+
+      <!-- ENDOG CARD -->
+      <div class="card small egg-card">
+        <p class="label">Jumlah ENDOG</p>
+        <div class="egg-control">
+          <button id="egg-minus" type="button">−</button>
+          <h2 id="egg-count">0</h2>
+          <button id="egg-plus" type="button">+</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- STATUS -->
+    <section class="status-row">
+      <div class="status-card">
+        <p class="label">Status Fan</p>
+        <h3 id="fan-status">-</h3>
+      </div>
+
+      <div class="status-card">
+        <p class="label">Status Lamp</p>
+        <h3 id="lamp-status">-</h3>
+      </div>
+
+      <div class="status-card">
+        <p class="label">Status Flame</p>
+        <h3 id="flame-status">-</h3>
+      </div>
+
+      <div class="status-card special">
+        <p class="label">Condition</p>
+        <h3 id="condition-status">AMAN</h3>
+      </div>
+    </section>
+
+    <!-- CHART -->
+    <section class="chart-container">
+      <h2>Real-Time Temperature (°C)</h2>
+      <div class="chart-box">
+        <canvas id="tempChart"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 🔥 PENTING: JS DIPALING BAWAH -->
+  <script src="/js/dashboard.js"></script>
+
+</body>
+</html>

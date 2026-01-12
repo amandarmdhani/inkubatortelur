@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring | Telor Pemecah</title>
+
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/monitoring.css">
+
+  <!-- Socket.IO (WAJIB) -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h3>T E L O R<br>P E M E C A H</h3>
+    </div>
+    <nav class="menu">
+      <a href="/dashboard">📊 Dashboard</a>
+      <a href="/report">📄 Report</a>
+      <a href="/monitoring" class="active">📡 Monitoring</a>
+      <a href="/controlling">🎛 Controlling</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header class="top-bar">
+      <span>M O N I T O R I N G</span>
+    </header>
+
+    <section class="layout">
+
+      <div class="card calendar-card">
+  <div class="calendar-header">
+    <button id="prevMonth">&lt;</button>
+    <h3 id="calendarTitle">-</h3>
+    <button id="nextMonth">&gt;</button>
+  </div>
+
+  <table class="calendar-table">
+    <thead>
+      <tr>
+        <th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th>
+      </tr>
+    </thead>
+    <tbody id="calendarBody">
+      <!-- tanggal akan di-generate JS -->
+    </tbody>
+  </table>
+</div>
+
+
+      <div class="mini-data">
+        <div class="mini-box">
+          <p>Avg. Temperature</p>
+          <h2 id="avgTemp">0.00°C</h2>
+        </div>
+        <div class="mini-box">
+          <p>Avg. Humidity</p>
+          <h2>0.00%</h2>
+        </div>
+        <div class="mini-box">
+          <p>Avg. Gas</p>
+          <h2>0.00 ppm</h2>
+        </div>
+      </div>
+
+      <div class="chart-box card">
+        <h3>Filtered Data</h3>
+        <canvas id="filteredChart"></canvas>
+      </div>
+
+      <div class="data-box card">
+        <h3>Data</h3>
+      </div>
+
+      <div class="minmax-box card">
+        <h3>Minimum & Maksimum</h3>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="/js/monitoring.js"></script>
+</body>
+</html>

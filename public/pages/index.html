@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IoT Dashboard</title>
+
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Socket.IO client -->
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">STUDIO IOT</div>
+    <nav>
+      <a href="#" class="active" data-page="dashboard">Dashboard</a>
+      <a href="#" data-page="monitoring">Monitoring</a>
+      <a href="#" data-page="controlling">Controlling</a>
+      <a href="#" data-page="report">Report</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header>
+      <h1 id="page-title">Dashboard</h1>
+      <div class="status" id="connection-status">Connecting...</div>
+    </header>
+
+    <section id="content">
+      <!-- Dashboard -->
+      <div id="dashboard-page" class="page">
+        <div class="card">
+          <h3>Real-Time Temperature (°C)</h3>
+          <div id="temp-value">-</div>
+        </div>
+        <div class="card">
+          <h3>Real-Time Humidity (%)</h3>
+          <div id="hum-value">-</div>
+        </div>
+      </div>
+
+      <!-- Monitoring -->
+      <div id="monitoring-page" class="page hidden">
+        <h3>Activity Log</h3>
+        <div id="log" class="logbox"></div>
+      </div>
+
+      <!-- Controlling -->
+      <div id="controlling-page" class="page hidden">
+        <h3>Control Device</h3>
+        <div class="controls">
+          <label>Topic:
+            <input id="ctl-topic" value="tubesIoT/command" />
+          </label>
+          <label>Message:
+            <input id="ctl-message" value="ON" />
+          </label>
+          <button id="btn-publish">Publish</button>
+        </div>
+        <div id="ctl-status"></div>
+      </div>
+
+      <!-- Report -->
+      <div id="report-page" class="page hidden">
+        <h3>Report</h3>
+        <p>Placeholder untuk grafik & laporan.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= REALTIME MQTT VIA SOCKET.IO ================= -->
+  <script>
+    const socket = io();
+
+    const tempEl = document.getElementById('temp-value');
+    const statusEl = document.getElementById('connection-status');
+    const logEl = document.getElementById('log');
+
+    // Status koneksi web
+    socket.on('connect', () => {
+      statusEl.innerText = 'Connected';
+      statusEl.style.color = 'green';
+    });
+
+    socket.on('disconnect', () => {
+      statusEl.innerText = 'Disconnected';
+      statusEl.style.color = 'red';
+    });
+
+    // Terima data suhu dari MQTT
+    socket.on('suhu', (data) => {
+      tempEl.innerText = data;
+      
+      // log monitoring
+      const time = new Date().toLocaleTimeString();
+      logEl.innerHTML += `[${time}] Suhu: ${data} °C<br>`;
+      logEl.scrollTop = logEl.scrollHeight;
+    });
+  </script>
+
+  <!-- File JS lama (boleh tetap ada) -->
+  <script src="/js/mqtt-client.js"></script>
+  <script src="/js/monitoring.js"></script>
+  <script src="/js/controlling.js"></script>
+  
+
+</body>
+</html>

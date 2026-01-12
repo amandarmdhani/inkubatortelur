@@ -1,0 +1,83 @@
+:root{
+  --bg: #e9e6d7;
+  --dark: #114022;
+  --panel: #d7ddcf;
+  --accent: #2f5d2f;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, Roboto, Arial, sans-serif;
+  background: #555; /* workspace */
+  color:#111;
+}
+
+/* layout */
+.sidebar{
+  position:fixed;
+  left:16px;
+  top:16px;
+  bottom:16px;
+  width:160px;
+  background:var(--dark);
+  color:var(--bg);
+  border-radius:10px;
+  padding:16px;
+}
+.brand{
+  font-weight:700;
+  margin-bottom:16px;
+}
+.sidebar nav a{
+  display:block;
+  color:var(--bg);
+  text-decoration:none;
+  margin:8px 0;
+  padding:6px;
+  border-radius:6px;
+}
+.sidebar nav a.active, .sidebar nav a:hover{
+  background:var(--accent);
+}
+
+.main{
+  margin-left:200px;
+  margin-top:16px;
+  padding:24px;
+  min-height: calc(100vh - 32px);
+  background:var(--bg);
+  border-radius:10px;
+  margin-right:16px;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+.card{
+  background:var(--panel);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+#temp-value, #hum-value{
+  font-size:48px;
+  font-weight:700;
+  color:var(--dark);
+}
+.hidden{display:none}
+.logbox{
+  background:#fff;
+  border-radius:8px;
+  padding:10px;
+  height:280px;
+  overflow:auto;
+}
+.controls label{display:block; margin:8px 0;}
+.controls input{padding:6px; width:320px; border-radius:6px; border:1px solid #ccc;}
+button{padding:8px 12px; border:0; background:var(--accent); color:var(--bg); border-radius:8px; cursor:pointer;}
+#ctl-status{margin-top:8px}

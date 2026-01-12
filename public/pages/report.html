@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Report | Telor Pemecah</title>
+
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/report.css" />
+
+  <!-- Socket.IO (WAJIB) -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h3>T E L O R<br>P E M E C A H</h3>
+    </div>
+    <nav class="menu">
+      <a href="/dashboard">📊 Dashboard</a>
+      <a href="/report" class="active">📄 Report</a>
+      <a href="/monitoring">📡 Monitoring</a>
+      <a href="/controlling">🎛 Controlling</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header class="top-bar">
+      <span>R E P O R T</span>
+    </header>
+
+    <section class="top-grid">
+      <div class="card small green">
+        <p class="label">Temperature</p>
+        <h2 id="avgTemp">0</h2>
+      </div>
+
+      <div class="card small red">
+        <p class="label">Humidity</p>
+        <h2 id="avgHum">0</h2>
+      </div>
+    </section>
+
+    <section class="egg-grid">
+      <div class="card small blue">
+        <p class="label">Active</p>
+        <h2 id="activeEgg">120</h2>
+      </div>
+
+      <div class="card small yellow">
+        <p class="label">Hatched</p>
+        <h2 id="hatchedEgg">100</h2>
+      </div>
+    </section>
+
+    <section class="chart-container">
+      <h2>One Hour Average</h2>
+      <div class="chart-box">
+        <canvas id="reportChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/report.js"></script>
+</body>
+</html>

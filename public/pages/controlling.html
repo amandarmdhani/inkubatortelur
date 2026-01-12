@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controlling | Telor Pemecah</title>
+
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/controlling.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">
+    <h3>T E L O R<br>P E M E C A H</h3>
+  </div>
+  <nav class="menu">
+    <a href="/dashboard">📊 Dashboard</a>
+    <a href="/report">📄 Report</a>
+    <a href="/monitoring">📡 Monitoring</a>
+    <a href="/controlling" class="active">🎛 Controlling</a>
+  </nav>
+</aside>
+
+<!-- CONTENT -->
+<main class="content">
+
+<header class="top-bar">
+  <span>C O N T R O L L I N G</span>
+</header>
+
+<div class="grid">
+
+  <!-- MODE -->
+  <div class="card full">
+    <h3>Control Mode</h3>
+    <p>Status: <span id="mode-status" class="status">-</span></p>
+    <button id="mode-btn" class="btn">-</button>
+  </div>
+
+  <!-- FAN -->
+  <div class="card">
+    <h3>Kipas (Fan)</h3>
+    <p>Status: <span id="fan-status" class="status">-</span></p>
+    <button id="fan-btn" class="btn">-</button>
+  </div>
+
+  <!-- LAMP -->
+  <div class="card">
+    <h3>Lampu</h3>
+    <p>Status: <span id="lamp-status" class="status">-</span></p>
+    <button id="lamp-btn" class="btn">-</button>
+  </div>
+
+</div>
+
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/controlling.js"></script>
+
+</body>
+</html>
